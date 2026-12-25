@@ -1,0 +1,54 @@
+{
+  "name": "@qualixar/brief2motion",
+  "version": "2.0.0",
+  "description": "Studio-grade website motion and UI skill for Claude Code, Codex, Antigravity, Hermes, Qoder, and Cursor: 12 zero-dependency WebGL2 shaders, React/Next.js + Tailwind v4 + shadcn/ui parity, studio UI blocks, self-hosted pro typography, and real-Chrome verification.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Varun Pratap Bhardwaj",
+    "url": "https://github.com/qualixar"
+  },
+  "homepage": "https://github.com/qualixar/brief2motion",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qualixar/brief2motion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qualixar/brief2motion/issues"
+  },
+  "bin": {
+    "brief2motion": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/brief2motion/",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "brief2motion",
+    "qualixar",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "cursor",
+    "web-animation",
+    "webgl2",
+    "shaders",
+    "gsap",
+    "threejs",
+    "nextjs",
+    "tailwind",
+    "shadcn",
+    "motion"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

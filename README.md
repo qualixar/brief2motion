@@ -21,7 +21,7 @@
   </tr>
 </table>
 
-<p align="center">One install gives you both skills in Claude Code:<br><code>/plugin marketplace add qualixar/brief2mp4</code> then <code>/plugin install brief2mp4@brief2mp4</code><br>Or install brief2motion across any agent with one command: <code>npx skills add qualixar/brief2motion</code><br><b><a href="docs/guide/brief2motion-guide.pdf">Free 63-page guide (PDF)</a></b></p>
+<p align="center">One install gives you both skills in Claude Code:<br><code>/plugin marketplace add qualixar/brief2mp4</code> then <code>/plugin install brief2mp4@brief2mp4</code><br>Or install across any agent via npm: <code>npx @qualixar/brief2motion</code><br><b><a href="docs/guide/brief2motion-guide.pdf">Free 63-page guide (PDF)</a></b></p>
 
 <p align="center">
   <a href="https://github.com/qualixar/brief2motion"><img alt="GitHub stars" src="https://img.shields.io/github/stars/qualixar/brief2motion?style=flat&color=FF5A1F"></a>
@@ -136,7 +136,7 @@ Installing or updating [brief2mp4](https://github.com/qualixar/brief2mp4), the v
 |---|---|
 | Claude Code (both skills: `brief2mp4` + `brief2motion`) | `/plugin marketplace add qualixar/brief2mp4` then `/plugin install brief2mp4@brief2mp4` |
 | Claude Code (`brief2motion` standalone) | `/plugin marketplace add qualixar/brief2motion` then `/plugin install brief2motion@brief2motion` |
-| Any Agent Skills harness (`npx` one-liner: Claude Code, Codex, Cursor, Windsurf, Antigravity, Hermes, Qoder) | `npx skills add qualixar/brief2motion` |
+| Any coding agent via npm (`npx` one-liner: Claude Code, Codex, Cursor, Windsurf, Antigravity, Hermes, Qoder) | `npx @qualixar/brief2motion` (or `npx skills add qualixar/brief2motion`) |
 | Codex (plugin) | `codex plugin marketplace add qualixar/brief2motion` then `codex plugin add brief2motion@brief2motion` |
 | Any harness, by hand (macOS / Windows / Linux) | `git clone https://github.com/qualixar/brief2motion.git`, then copy `brief2motion/skills/brief2motion` into `~/.claude/skills/`, `~/.codex/skills/`, `~/.hermes/skills/`, or `~/.qoder/skills/` |
 
