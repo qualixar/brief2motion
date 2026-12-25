@@ -1,0 +1,12 @@
+Font pairing: swiss-grid (Space Grotesk + IBM Plex Mono)
+Source: Fontsource (https://fontsource.org/, MIT packaging) via cdn.jsdelivr.net.
+Fonts are distributed under the SIL Open Font License 1.1 (or Apache-2.0 where noted in each @fontsource package).
+Files:
+- space-grotesk-latin-500-normal.woff2 (13.0 KB)
+- space-grotesk-latin-600-normal.woff2 (13.0 KB)
+- space-grotesk-latin-700-normal.woff2 (12.5 KB)
+- inter-latin-400-normal.woff2 (23.1 KB)
+- inter-latin-500-normal.woff2 (23.7 KB)
+- inter-latin-600-normal.woff2 (23.9 KB)
+- ibm-plex-mono-latin-400-normal.woff2 (14.3 KB)
+- ibm-plex-mono-latin-500-normal.woff2 (14.6 KB)

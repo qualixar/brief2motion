@@ -70,6 +70,6 @@ test('the README counts match the repository', () => {
   const examples = fs.readdirSync(path.join(ROOT, 'examples'), { withFileTypes: true }).filter((e) => e.isDirectory()).length;
   assert.ok(readme.includes(`${patterns} motion patterns`), `README says ${patterns} motion patterns`);
   assert.ok(readme.includes(`${styleCount} visual styles`), `README says ${styleCount} visual styles`);
-  assert.ok(/\bten complete sites\b/.test(readme) && examples === 10, `README says ten examples, the repo has ${examples}`);
+  assert.ok(/\btwelve complete sites\b/.test(readme) && examples === 12, `README says twelve examples, the repo has ${examples}`);
   for (const d of fs.readdirSync(path.join(ROOT, 'examples'))) assert.ok(readme.includes(`examples/${d}/`), `README links examples/${d}/`);
 });

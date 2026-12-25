@@ -1,0 +1,10 @@
+Font pairing: neo-grotesk (Expressive Grotesk + Inter)
+Source: Fontsource (https://fontsource.org/, MIT packaging) via cdn.jsdelivr.net.
+Fonts are distributed under the SIL Open Font License 1.1 (or Apache-2.0 where noted in each @fontsource package).
+Files:
+- bricolage-grotesque-latin-600-normal.woff2 (21.9 KB)
+- bricolage-grotesque-latin-700-normal.woff2 (21.9 KB)
+- bricolage-grotesque-latin-800-normal.woff2 (21.3 KB)
+- inter-latin-400-normal.woff2 (23.1 KB)
+- inter-latin-500-normal.woff2 (23.7 KB)
+- inter-latin-600-normal.woff2 (23.9 KB)

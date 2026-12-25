@@ -287,7 +287,9 @@
         "\\bgatsby\\b",
         "\\btsx\\b",
         "\\bjsx\\b",
-        "\\bvite \\+ react\\b"
+        "\\bvite \\+ react\\b",
+        "\\bshadcn\\b",
+        "\\btailwind\\b"
       ]
     },
     {
@@ -332,6 +334,14 @@
       "why": "the brief describes heavy computation per frame",
       "signals": [
         "\\b(wasm|webassembly|rust|fluid sim\\w*|physics sim\\w*|millions? of|cloth|n-?body|image processing|video processing|codec)\\b"
+      ]
+    },
+    {
+      "id": "shaders",
+      "ref": "shaders.md",
+      "why": "the brief calls for an animated GPU shader or atmospheric background",
+      "signals": [
+        "\\b(shaders?|glsl|webgl2?|aurora|liquid metal|fluted glass|grain mesh|halftone wave|voronoi|caustics|dither|paper canyon|nebula|silk warp|phosphor)\\b"
       ]
     }
   ],
@@ -1181,6 +1191,62 @@
       "examples": [
         "Particles that form my logo.",
         "A halftone portrait made of dots."
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "navbars",
+      "name": "Navbars & Command Headers",
+      "ref": "blocks/navbars.md",
+      "why": "the brief asks for a modern navigation bar, floating pill, mega-menu, or command bar",
+      "signals": [
+        ["\\b(nav\\s?bar|navigation bar|floating (pill|header|nav)|mega[- ]?menu|sticky header|command (bar|palette)|cmd\\+?k|mobile (menu|drawer))\\b", 5]
+      ]
+    },
+    {
+      "id": "cta-pricing",
+      "name": "CTAs & Pricing Blocks",
+      "ref": "blocks/cta-pricing.md",
+      "why": "the brief includes conversion CTAs, pricing plans, billing toggles, or signup blocks",
+      "signals": [
+        ["\\b(pricing|plans?|billing toggle|monthly|annual|cta|call to action|waitlist|sign[- ]?up|border[- ]?beam|shimmer button)\\b", 4]
+      ]
+    },
+    {
+      "id": "footers",
+      "name": "Signature Footers",
+      "ref": "blocks/footers.md",
+      "why": "the brief asks for a designed footer, giant wordmark, curtain reveal, or sitemap close",
+      "signals": [
+        ["\\b(footer|giant wordmark|oversized wordmark|curtain footer|sitemap footer)\\b", 5]
+      ]
+    },
+    {
+      "id": "dashboards",
+      "name": "Dashboards & App Screens",
+      "ref": "blocks/dashboards.md",
+      "why": "the brief includes a dashboard, telemetry console, wallet, or interactive app screen",
+      "signals": [
+        ["\\b(dashboard|console|app screen|admin ui|analytics|telemetry|wallet|workspace|kpi|sparkline|kanban|data table)\\b", 4]
+      ]
+    },
+    {
+      "id": "micro-interactions",
+      "name": "60fps Micro-Interactions",
+      "ref": "blocks/micro-interactions.md",
+      "why": "the brief asks for tactile press physics, spring feel, spotlight hovers, or 60fps polish",
+      "signals": [
+        ["\\b(micro[- ]?interactions?|60fps|ios feel|tactile|haptic|blur[- ]?fade|spotlight card|spring feel|snappy ui)\\b", 4]
+      ]
+    },
+    {
+      "id": "icons-3d",
+      "name": "3D & Animated Icons",
+      "ref": "blocks/icons-3d.md",
+      "why": "the brief mentions 3D icons, clay icons, tactile badges, or animated SVG icons",
+      "signals": [
+        ["\\b(3d icons?|clay icons?|tactile (badges?|icons?)|animated icons?|lucide)\\b", 5]
       ]
     }
   ]

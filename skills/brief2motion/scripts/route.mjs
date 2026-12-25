@@ -59,6 +59,14 @@ export function route(brief, { routing = load('routing.json'), styles = load('st
   }).filter((p) => p.score >= 4).sort((a, b) => b.score - a.score || a.order - b.order).slice(0, 4)
     .map(({ order, ...rest }) => rest);
 
+  // ---- blocks: studio UI anatomy blueprints in references/blocks/ ----
+  const blocks = (routing.blocks || []).map((b, order) => {
+    const matched = []; let score = 0;
+    for (const [src, weight] of b.signals) { const h = hits(text, src); if (h.length) { score += weight; matched.push(...h); } }
+    return { id: b.id, name: b.name, ref: b.ref, why: b.why, score, matched: [...new Set(matched)].slice(0, 4), order };
+  }).filter((b) => b.score >= 4).sort((a, b) => b.score - a.score || a.order - b.order).slice(0, 4)
+    .map(({ order, ...rest }) => rest);
+
   // ---- style ----
   const styleScore = new Map(); const styleWhy = new Map();
   const strong = new Set();   // styles backed by more than one stray word: a name, an audience or a mood
@@ -85,12 +93,12 @@ export function route(brief, { routing = load('routing.json'), styles = load('st
       alternatives: looks.slice(1, 3).map((x) => ({ id: x.id, name: x.style.name })) }
     : { id: null, name: null, confidence: 'none', why: ['the brief gives no product type, audience or mood words the table knows'], ref: 'styles.md', avoid: [], a11y: [], alternatives: [] };
 
-  const read = ['design-fundamentals.md', 'motion-doctrine.md', primary.ref, ...supporting.map((s) => s.ref), ...patterns.map((p) => p.ref), ...(patterns.length ? ['web-references.md'] : []), style.ref, 'accessibility.md', 'performance.md'];
+  const read = ['design-fundamentals.md', 'typography.md', 'motion-doctrine.md', primary.ref, ...(framework === 'react' ? ['stacks/react-next.md'] : []), ...supporting.map((s) => s.ref), ...patterns.map((p) => p.ref), ...blocks.map((b) => b.ref), ...(patterns.length || blocks.length ? ['web-references.md'] : []), style.ref, 'accessibility.md', 'performance.md'];
   return {
     framework,
     stack: { id: primary.id, name: primary.name, score: primary.score, matched: primary.matched.slice(0, 6), why: primary.why, ref: primary.ref, example: primary.example, template: primary.template },
     alsoConsider: alsoStacks.map((s) => ({ id: s.id, name: s.name, matched: s.matched.slice(0, 4), ref: s.ref })),
-    supporting, patterns, style,
+    supporting, patterns, blocks, style,
     approach: approaches[0] ? { id: approaches[0].id, name: approaches[0].style.name, example: approaches[0].style.example } : null,
     read: [...new Set(read)],
     cautions: [
@@ -111,6 +119,7 @@ export function report(r) {
   for (const a of r.alsoConsider) L.push(`Also fits: ${a.name} (${a.matched.map((m) => `"${m}"`).join(', ')}): references/${a.ref}`);
   for (const s of r.supporting) L.push(`Also read: references/${s.ref}, because ${s.why}`);
   for (const p of r.patterns) L.push(`Pattern: ${p.name} (${p.stack}): references/${p.ref}, because ${p.why} (the brief says ${p.matched.map((m) => `"${m}"`).join(', ')})`);
+  for (const b of r.blocks || []) L.push(`Block: ${b.name}: references/${b.ref}, because ${b.why} (the brief says ${b.matched.map((m) => `"${m}"`).join(', ')})`);
   if (r.style.id) {
     L.push(`Style: ${r.style.name} (${r.style.confidence === 'named' ? 'named in the brief' : 'inferred'})`);
     for (const w of r.style.why) L.push(`  why: ${w}`);

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shader Atlas — 12 Zero-Dependency WebGL2 Shaders</title>
+  <meta name="description" content="Explore all 12 clean-room WebGL2 shaders shipped in brief2motion kit/shader-bg.js with live uniform controls, palette swatches, and reduced-motion stills.">
+  <link rel="stylesheet" href="kit/kit.css">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="top-bar">
+    <a class="brand" href="#main">brief2motion · Shader Atlas</a>
+    <nav aria-label="Primary">
+      <a href="#gallery">All 12 presets</a>
+      <a href="#snippet">Code snippet</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="stage-wrap">
+      <div class="stage-bg" aria-hidden="true">
+        <canvas data-webgl></canvas>
+        <img data-fallback src="assets/aurora.webp" width="1280" height="720" alt="Aurora Bloom WebGL2 shader still fallback">
+      </div>
+      <div class="stage-scrim" aria-hidden="true"></div>
+
+      <div class="stage-inner">
+        <div class="stage-copy">
+          <p class="eyebrow">kit/shader-bg.js · 13 KB · MIT · WebGL2</p>
+          <h1>Twelve GPU shaders. Zero dependencies.</h1>
+          <p class="lead">Every preset runs on a single triangle strip with DPR capping, off-screen pausing, pointer ripple, deterministic reduced-motion stills, and an automatic fallback image.</p>
+        </div>
+
+        <aside class="hud" aria-label="Live shader controls">
+          <div class="hud-head">
+            <div>
+              <span class="hud-kicker">Active preset</span>
+              <h2 data-active-name>Aurora Bloom</h2>
+            </div>
+            <code class="hud-id" data-active-id>aurora</code>
+          </div>
+          <p class="hud-mood" data-active-mood>Atmospheric, flowing curtains of luminous color with soft film grain.</p>
+          <div class="hud-controls">
+            <label>
+              <span>Speed <output data-out="speed">0.35</output></span>
+              <input type="range" min="0" max="1.2" step="0.05" value="0.35" data-ctrl="speed">
+            </label>
+            <label>
+              <span>Scale <output data-out="scale">1.10</output></span>
+              <input type="range" min="0.5" max="2.0" step="0.05" value="1.10" data-ctrl="scale">
+            </label>
+            <label>
+              <span>Grain <output data-out="grain">0.05</output></span>
+              <input type="range" min="0" max="0.14" step="0.01" value="0.05" data-ctrl="grain">
+            </label>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="sec-head">
+        <h2>Select any preset to run it live above</h2>
+        <p>Click a tile to hot-swap the active GLSL program with zero page reload.</p>
+      </div>
+      <div class="grid" data-grid>
+        <!-- Populated statically in HTML so JS-off users still see every preset -->
+        <button type="button" class="tile" data-pick="aurora" aria-pressed="true"><img src="assets/aurora.webp" width="640" height="360" alt="Aurora Bloom shader"><span class="tile-meta"><strong>Aurora Bloom</strong><code>aurora</code></span></button>
+        <button type="button" class="tile" data-pick="liquid-metal" aria-pressed="false"><img src="assets/liquid-metal.webp" width="640" height="360" alt="Liquid Metal shader"><span class="tile-meta"><strong>Liquid Metal</strong><code>liquid-metal</code></span></button>
+        <button type="button" class="tile" data-pick="fluted-glass" aria-pressed="false"><img src="assets/fluted-glass.webp" width="640" height="360" alt="Fluted Glass shader"><span class="tile-meta"><strong>Fluted Glass</strong><code>fluted-glass</code></span></button>
+        <button type="button" class="tile" data-pick="grain-mesh" aria-pressed="false"><img src="assets/grain-mesh.webp" width="640" height="360" alt="Grain Mesh shader"><span class="tile-meta"><strong>Grain Mesh</strong><code>grain-mesh</code></span></button>
+        <button type="button" class="tile" data-pick="halftone-wave" aria-pressed="false"><img src="assets/halftone-wave.webp" width="640" height="360" alt="Halftone Wave shader"><span class="tile-meta"><strong>Halftone Wave</strong><code>halftone-wave</code></span></button>
+        <button type="button" class="tile" data-pick="voronoi-caustics" aria-pressed="false"><img src="assets/voronoi-caustics.webp" width="640" height="360" alt="Voronoi Caustics shader"><span class="tile-meta"><strong>Voronoi Caustics</strong><code>voronoi-caustics</code></span></button>
+        <button type="button" class="tile" data-pick="dither-matrix" aria-pressed="false"><img src="assets/dither-matrix.webp" width="640" height="360" alt="Dither Matrix shader"><span class="tile-meta"><strong>Dither Matrix</strong><code>dither-matrix</code></span></button>
+        <button type="button" class="tile" data-pick="paper-canyon" aria-pressed="false"><img src="assets/paper-canyon.webp" width="640" height="360" alt="Paper Canyon shader"><span class="tile-meta"><strong>Paper Canyon</strong><code>paper-canyon</code></span></button>
+        <button type="button" class="tile" data-pick="nebula-smoke" aria-pressed="false"><img src="assets/nebula-smoke.webp" width="640" height="360" alt="Nebula Smoke shader"><span class="tile-meta"><strong>Nebula Smoke</strong><code>nebula-smoke</code></span></button>
+        <button type="button" class="tile" data-pick="iso-swell" aria-pressed="false"><img src="assets/iso-swell.webp" width="640" height="360" alt="Isometric Swell shader"><span class="tile-meta"><strong>Isometric Swell</strong><code>iso-swell</code></span></button>
+        <button type="button" class="tile" data-pick="silk-warp" aria-pressed="false"><img src="assets/silk-warp.webp" width="640" height="360" alt="Silk Warp shader"><span class="tile-meta"><strong>Silk Warp</strong><code>silk-warp</code></span></button>
+        <button type="button" class="tile" data-pick="phosphor-grid" aria-pressed="false"><img src="assets/phosphor-grid.webp" width="640" height="360" alt="Phosphor Grid shader"><span class="tile-meta"><strong>Phosphor Grid</strong><code>phosphor-grid</code></span></button>
+      </div>
+    </section>
+
+    <section id="snippet" class="section snippet-sec">
+      <h2>Drop into Vanilla HTML or React / Next.js</h2>
+      <div class="code-grid">
+        <pre><code data-code-vanilla>import { createShaderBg } from './kit/shader-bg.js';
+createShaderBg(canvas, { preset: 'aurora', speed: 0.35, scale: 1.1, grain: 0.05 });</code></pre>
+        <pre><code data-code-react>&lt;ShaderBackdrop preset="aurora" poster="/aurora.webp" /&gt;</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>brief2motion 2.0.0 Shader Atlas · All 12 WebGL2 presets are clean-room MIT shaders in <code>kit/shader-bg.js</code>.</p>
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

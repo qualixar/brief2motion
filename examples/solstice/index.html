@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solstice — Ship interfaces you can prove</title>
+  <meta name="description" content="Solstice measures frame timing, contrast, focus, and fallbacks in real Chrome before your front end reaches visitors. A brief2motion 2.0 flagship example.">
+  <link rel="stylesheet" href="kit/kit.css">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav-shell" data-nav>
+    <div class="nav-pill">
+      <a class="nav-brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Solstice</span>
+      </a>
+      <nav class="nav-primary" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#console">Console</a></li>
+          <li><a href="#features">Capabilities</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="cmd-btn" type="button" data-open-cmd aria-label="Open quick jump">
+            <span>Jump</span><kbd>⌘K</kbd>
+          </button>
+          <a class="btn-nav" href="#pricing">Start free check</a>
+          <button class="nav-toggle" type="button" popovertarget="mobile-nav" aria-controls="mobile-nav" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div id="mobile-nav" class="nav-drawer" popover="auto">
+          <a href="#console">Console</a>
+          <a href="#features">Capabilities</a>
+          <a href="#pricing">Pricing</a>
+          <a class="btn-beam" href="#pricing">Start free check</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <canvas data-webgl></canvas>
+        <img data-fallback src="assets/hero-fallback.webp" width="1600" height="900" alt="Refractive warm amber and deep indigo light bands behind the Solstice hero">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Real-browser motion telemetry · Example site</p>
+          <h1>Ship interfaces you can prove.</h1>
+          <p class="lead">Solstice opens every build in real Chrome, records desktop and throttled phone frame times, verifies reduced motion and keyboard focus, and returns a signed report before you publish.</p>
+          <div class="hero-cta">
+            <a class="btn-beam" href="#pricing">Start free check</a>
+            <a class="btn-ghost" href="#console">Explore live console</a>
+          </div>
+          <div class="shader-bar" role="group" aria-label="Hero shader preset">
+            <span class="shader-label">Live GPU backdrop</span>
+            <div class="shader-pills">
+              <button type="button" data-shader="fluted-glass" aria-pressed="true">Fluted Glass</button>
+              <button type="button" data-shader="aurora" aria-pressed="false">Aurora</button>
+              <button type="button" data-shader="liquid-metal" aria-pressed="false">Liquid Metal</button>
+              <button type="button" data-shader="silk-warp" aria-pressed="false">Silk Warp</button>
+            </div>
+          </div>
+        </div>
+
+        <section id="console" class="app-frame" aria-label="Solstice telemetry console preview">
+          <header class="app-bar">
+            <div class="app-title">
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong>Production gate</strong>
+              <span class="sample-pill">Sample data</span>
+            </div>
+            <div class="seg" role="tablist" aria-label="Telemetry window">
+              <button type="button" role="tab" aria-selected="true" data-range="7d">7d</button>
+              <button type="button" role="tab" aria-selected="false" data-range="30d">30d</button>
+              <button type="button" role="tab" aria-selected="false" data-range="90d">90d</button>
+            </div>
+          </header>
+
+          <div class="kpi-grid">
+            <article class="kpi">
+              <span class="kpi-label">Desktop p95 frame</span>
+              <strong class="kpi-val" data-kpi="frame">14.2 ms</strong>
+              <span class="kpi-delta" data-delta="frame">Budget &le; 20 ms</span>
+              <svg class="spark" viewBox="0 0 120 30" aria-hidden="true"><path data-spark="frame" d="M2 22 L28 19 L56 17 L86 13 L118 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </article>
+            <article class="kpi">
+              <span class="kpi-label">Checks passing</span>
+              <strong class="kpi-val" data-kpi="pass">99.6%</strong>
+              <span class="kpi-delta" data-delta="pass">+1.4% vs prior</span>
+              <svg class="spark" viewBox="0 0 120 30" aria-hidden="true"><path data-spark="pass" d="M2 24 L28 21 L56 16 L86 11 L118 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </article>
+            <article class="kpi">
+              <span class="kpi-label">Verified builds</span>
+              <strong class="kpi-val" data-kpi="builds">418</strong>
+              <span class="kpi-delta" data-delta="builds">0 regressions</span>
+              <svg class="spark" viewBox="0 0 120 30" aria-hidden="true"><path data-spark="builds" d="M2 25 L28 20 L56 18 L86 12 L118 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </article>
+          </div>
+
+          <div class="console-table">
+            <div class="table-head">
+              <span>Latest route checks</span>
+              <div class="filter-pills" role="group" aria-label="Filter route status">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-filter="pass" aria-pressed="false">Pass</button>
+                <button type="button" data-filter="warn" aria-pressed="false">Review</button>
+              </div>
+            </div>
+            <ul class="run-list" data-runs>
+              <li data-status="pass"><span class="route-name">/</span><span class="route-meta">14.1 ms · AA 8.4:1</span><span class="badge-pass">PASS</span></li>
+              <li data-status="pass"><span class="route-name">/pricing</span><span class="route-meta">15.3 ms · 320 px ok</span><span class="badge-pass">PASS</span></li>
+              <li data-status="warn"><span class="route-name">/docs/shaders</span><span class="route-meta">scrim over canvas</span><span class="badge-warn">REVIEW</span></li>
+              <li data-status="pass"><span class="route-name">/changelog</span><span class="route-meta">13.8 ms · 0 console err</span><span class="badge-pass">PASS</span></li>
+            </ul>
+          </div>
+          <p class="sr-only" aria-live="polite" data-console-status></p>
+        </section>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Four layers of proof</p>
+        <h2>Visual craft backed by mechanical evidence.</h2>
+      </div>
+      <div class="bento">
+        <article class="bento-card bento-wide" data-spotlight>
+          <div class="icon-badge badge-amber" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Real-Chrome frame timing</h3>
+          <p>Measures idle and scroll p95 frame time on desktop and 4x CPU-throttled phones. Pauses WebGL canvases off-screen so battery and scroll stay smooth.</p>
+        </article>
+        <article class="bento-card" data-spotlight>
+          <div class="icon-badge badge-indigo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          </div>
+          <h3>Zero-dep WebGL2 shaders</h3>
+          <p>Twelve procedural GPU backdrops in 13 KB with pointer ripple, DPR caps, deterministic reduced-motion stills, and instant image fallbacks.</p>
+        </article>
+        <article class="bento-card" data-spotlight>
+          <div class="icon-badge badge-rose" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          </div>
+          <h3>Self-hosted studio type</h3>
+          <p>Curated open-source pairings stored locally as woff2 subsets. Zero third-party IP leaks, zero layout shift, tight optical display tracking.</p>
+        </article>
+        <article class="bento-card bento-wide" data-spotlight>
+          <div class="icon-badge badge-emerald" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg>
+          </div>
+          <h3>Works across HTML, React, and Next.js</h3>
+          <p>Detects your existing repo stack automatically: drops cleanly into Tailwind v4 and shadcn/ui apps or builds standalone zero-build sites.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="pricing-head">
+        <div>
+          <p class="eyebrow">Transparent plans</p>
+          <h2>Pay for verified releases, not seat bloat.</h2>
+        </div>
+        <div class="billing-switch" role="group" aria-label="Billing interval">
+          <button type="button" data-bill="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" data-bill="annual" aria-pressed="false">Annual <span class="save-tag">-20%</span></button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="plan" data-spotlight>
+          <h3>Maker</h3>
+          <p class="plan-sub">For solo builders shipping launch pages and portfolios.</p>
+          <p class="price"><span data-price data-monthly="$19" data-annual="$15">$19</span><span class="per">/mo</span></p>
+          <ul class="plan-list">
+            <li>Unlimited local Chrome checks</li>
+            <li>All 12 built-in WebGL2 shader backdrops</li>
+            <li>Desktop, 390 px, and 320 px layout sweep</li>
+          </ul>
+          <a class="btn-ghost btn-full" href="#top">Choose Maker</a>
+        </article>
+
+        <article class="plan plan-featured" data-spotlight>
+          <div class="plan-top">
+            <h3>Studio</h3>
+            <span class="rec-tag">Recommended</span>
+          </div>
+          <p class="plan-sub">For teams verifying Next.js, React, and multi-page sites in CI.</p>
+          <p class="price"><span data-price data-monthly="$59" data-annual="$47">$59</span><span class="per">/mo</span></p>
+          <ul class="plan-list">
+            <li>Everything in Maker plus CI artifacts</li>
+            <li>Multi-route accessibility and journey checks</li>
+            <li>Signed JSON + screenshot release reports</li>
+          </ul>
+          <a class="btn-beam btn-full" href="#top">Start free check</a>
+        </article>
+      </div>
+      <p class="disclaimer">Solstice is a made-up example product built to demonstrate brief2motion 2.0.0. All figures and plans above are sample data.</p>
+      <p class="sr-only" aria-live="polite" data-billing-status></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-tagline">Measured motion, crisp typography, and zero guesswork for modern web teams.</p>
+        <a class="btn-ghost" href="#top">Back to hero</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#console">Live console</a></li>
+            <li><a href="#features">Capabilities</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Stacks</h3>
+          <ul>
+            <li><a href="#features">Next.js &amp; React</a></li>
+            <li><a href="#features">WebGL2 shaders</a></li>
+            <li><a href="#features">Zero-build HTML</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Verification</h3>
+          <ul>
+            <li><a href="#console">Frame budgets</a></li>
+            <li><a href="#console">Reduced motion</a></li>
+            <li><a href="#console">WCAG AA contrast</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-mark" aria-hidden="true">SOLSTICE</div>
+    <div class="footer-bottom">
+      <p>Made-up example site for brief2motion 2.0.0 (MIT).</p>
+      <a href="#top">Top ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="cmd-dialog" data-cmd-dialog aria-label="Quick jump navigation">
+    <div class="cmd-head">
+      <strong>Quick jump</strong>
+      <button type="button" class="cmd-close" data-close-cmd aria-label="Close quick jump">Esc</button>
+    </div>
+    <ul class="cmd-list">
+      <li><a href="#top" data-cmd-link>Hero &amp; live shader switcher</a></li>
+      <li><a href="#console" data-cmd-link>Interactive telemetry console</a></li>
+      <li><a href="#features" data-cmd-link>Capabilities bento grid</a></li>
+      <li><a href="#pricing" data-cmd-link>Plans &amp; billing toggle</a></li>
+    </ul>
+  </dialog>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

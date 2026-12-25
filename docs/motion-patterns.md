@@ -159,11 +159,11 @@ A real 3D object sits in a pinned scene and changes pose as the reader scrolls: 
 
 ### Shader background
 
-A full-screen fragment shader paints a slow, living background (noise, a gradient that drifts, contour lines) behind the content.
+A full-screen WebGL2 fragment shader paints a living atmospheric background (aurora, liquid metal, fluted glass, grain mesh, halftone, dither, paper canyon, caustics) behind the hero or footer, with zero Three.js overhead.
 
-- **Use when:** a hero or a section that wants atmosphere the brief names: "flowing", "aurora", "liquid", "gradient mesh". One per page.
-- **Not when:** text sits directly on it without a scrim, the page already has a 3D scene, or the brief wants calm and low power. Never as decoration on every section.
-- **Reduced motion:** One frame at a fixed time (`stage.still`), no loop. A good still is part of the design: pick the time value with a screenshot.
+- **Use when:** a hero or signature band wants living light or texture ("aurora", "liquid metal", "fluted glass", "gradient mesh", "dither", "shader"). One live shader per viewport.
+- **Not when:** text sits directly on it without a contrast scrim, the page already carries a full-viewport 3D scene, or the brief wants ultra-low GPU draw.
+- **Reduced motion:** `createShaderBg` renders one deterministic frame at `stillTime` and never starts a `requestAnimationFrame` loop, so two screenshots 0.7 s apart match pixel-for-pixel.
 - **Recipe:** [shader-background.md](../skills/brief2motion/references/patterns/shader-background.md)
 
 ### Magnetic button

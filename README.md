@@ -4,7 +4,7 @@
 
 <h1 align="center">brief2motion</h1>
 
-<p align="center"><b>The website animation skill for Claude Code and Codex. Write a plain brief, get a website with professional motion (GSAP and ScrollTrigger scroll animation, three.js 3D, kinetic type, page transitions), built and then checked in a real browser for speed, layout and accessibility before you see it.</b><br>scroll stories · 3D product pages · landing pages and whole sites · kinetic type · page transitions · data stories · interface motion · particles that form a face · 27 motion patterns · 32 visual styles</p>
+<p align="center"><b>The studio-grade website motion and UI skill for Claude Code, Codex, Antigravity, Hermes and Qoder. Write a plain brief, get a modern site or drop-in component (12 zero-dependency WebGL2 shaders, React and Next.js + Tailwind v4 + shadcn/ui parity, self-hosted pro typography, navbars, pricing/CTA blocks, interactive dashboards, GSAP scroll stories, three.js 3D, kinetic type, page transitions), built and checked in a real browser before you see it.</b><br>12 WebGL2 shaders · React, Next.js &amp; zero-build HTML · studio UI blocks · self-hosted pro fonts · 3D product pages · scroll stories · site mode · 27 motion patterns · 32 visual styles</p>
 
 <table align="center">
   <tr>
@@ -21,11 +21,11 @@
   </tr>
 </table>
 
-<p align="center">One install gives you both skills in Claude Code:<br><code>/plugin marketplace add qualixar/brief2mp4</code> then <code>/plugin install brief2mp4@brief2mp4</code><br><b><a href="docs/guide/brief2motion-guide.pdf">Free 63-page guide (PDF)</a></b></p>
+<p align="center">One install gives you both skills in Claude Code:<br><code>/plugin marketplace add qualixar/brief2mp4</code> then <code>/plugin install brief2mp4@brief2mp4</code><br>Or install brief2motion across any agent with one command: <code>npx skills add qualixar/brief2motion</code><br><b><a href="docs/guide/brief2motion-guide.pdf">Free 63-page guide (PDF)</a></b></p>
 
 <p align="center">
   <a href="https://github.com/qualixar/brief2motion"><img alt="GitHub stars" src="https://img.shields.io/github/stars/qualixar/brief2motion?style=flat&color=FF5A1F"></a>
-  <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-FF5A1F">
+  <img alt="Version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-FF5A1F">
   <a href="https://github.com/qualixar/brief2motion/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/qualixar/brief2motion/actions/workflows/test.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-16130F"></a>
   <img alt="Node 22 or newer" src="https://img.shields.io/badge/node-22%2B-16130F">
@@ -35,6 +35,7 @@
 
 <p align="center">
   <a href="#example-sites">Examples</a> ·
+  <a href="#webgl2-shaders-react-and-nextjs-parity-and-studio-ui-blocks">2.0 Studio Pack</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#what-it-builds">What it builds</a> ·
   <a href="#how-it-works">How it works</a> ·
@@ -46,6 +47,12 @@
   <a href="#faq">FAQ</a> ·
   <a href="docs/README.md">Docs</a>
 </p>
+
+<p align="center">
+  <a href="examples/solstice/"><img src="assets/examples/solstice.webp" alt="Solstice, the brief2motion 2.0.0 flagship SaaS launch page: fluted-glass WebGL2 shader hero, floating glass pill navbar, interactive telemetry console with 7d/30d/90d tabs and sparklines, 3D-badge bento grid, monthly/annual billing toggle with shimmer CTA, and oversized display wordmark footer." width="100%"></a>
+</p>
+
+<p align="center"><b>New in 2.0: studio-grade craft out of the box.</b> <a href="examples/solstice/">Solstice</a> is built from <a href="examples/solstice/BRIEF.md">one plain brief</a> with zero third-party requests: self-hosted Bricolage Grotesque + Inter fonts, a live 4-shader WebGL2 hero switcher, a scroll-morphing floating pill navbar with <code>Cmd+K</code> jump dialog, an interactive telemetry console, procedural 3D icon badges, a monthly/annual billing switch with shimmer CTA, and an oversized display footer. Its <a href="examples/solstice/site-report.json">report</a> shows 28 of 28 Chrome checks passed at 60 fps (0.23 MiB local weight, 0 CDN requests).</p>
 
 <p align="center">
   <img src="assets/examples/halden-one.webp" alt="A product page for a blue enamel table radio, built by brief2motion with three.js. As the page scrolls, the 3D radio turns, the camera moves in on the brass dial, the radio comes apart into labelled layers, and four colour buttons appear." width="100%">
@@ -71,6 +78,10 @@ Every site below was built from a plain brief, in a different motion stack, and 
 
 <table>
 <tr>
+<td width="50%"><a href="examples/solstice/"><img src="assets/examples/solstice.webp" alt="Solstice, brief2motion 2.0 flagship SaaS launch page with WebGL2 shader hero, floating pill navbar, interactive telemetry console, 3D-badge bento grid, pricing toggle, and oversized footer." width="100%"></a><br><b>solstice</b> · 2.0 flagship SaaS · WebGL2 shaders, self-hosted fonts, studio blocks · 28 of 28 checks</td>
+<td width="50%"><a href="examples/shader-atlas/"><img src="assets/examples/shader-atlas.webp" alt="Shader Atlas: all 12 built-in clean-room WebGL2 shaders in kit/shader-bg.js running live with uniform controls and rendered fallback stills." width="100%"></a><br><b>shader-atlas</b> · 12 GPU shaders · zero-dep WebGL2 engine (13 KB) · 28 of 28 checks</td>
+</tr>
+<tr>
 <td width="50%"><a href="examples/tidewater/"><img src="assets/examples/tidewater.webp" alt="Tidewater, a GSAP ScrollTrigger scroll story: a dark slate page where a salt crystal made of white cubes grows as the page scrolls, then cards for six months slide sideways." width="100%"></a><br><b>tidewater</b> · scroll story · GSAP, ScrollTrigger, Lenis · 28 of 28 checks</td>
 <td width="50%"><a href="examples/relay/"><img src="assets/examples/relay.webp" alt="Relay, a kinetic typography landing page: a heavy headline sets word by word with an amber highlight, then three rows of giant words slide in opposite directions." width="100%"></a><br><b>relay</b> · kinetic type · Motion · 28 of 28 checks</td>
 </tr>
@@ -88,7 +99,21 @@ Every site below was built from a plain brief, in a different motion stack, and 
 </tr>
 </table>
 
-The tenth example, [`style-atlas`](examples/style-atlas/), shows 28 visual styles on one page (see [Visual styles](#visual-styles)), and passes 28 of 28. Every product in the examples is made up, and each page says so. The one page with real numbers, `keeling`, takes them from NOAA's published file and links to it.
+The twelfth example, [`style-atlas`](examples/style-atlas/), shows 28 visual styles on one page (see [Visual styles](#visual-styles)), and passes 28 of 28. Every product in the examples is made up, and each page says so. The one page with real numbers, `keeling`, takes them from NOAA's published file and links to it.
+
+## WebGL2 shaders, React and Next.js parity, and studio UI blocks
+
+Most AI-built sites look generic because they fall back to system fonts on flat boxes with no atmospheric lighting or UI craft. Version 2.0 fixes that across React, Next.js, Tailwind v4, shadcn/ui, and plain HTML while keeping the real-Chrome verification loop intact.
+
+<p align="center">
+  <a href="examples/shader-atlas/"><img src="assets/v2-shader-grid.webp" alt="Twelve built-in clean-room WebGL2 shaders in brief2motion 2.0: aurora, liquid-metal, fluted-glass, grain-mesh, halftone-wave, voronoi-caustics, dither-matrix, paper-canyon, nebula-smoke, iso-swell, silk-warp, and phosphor-grid." width="100%"></a>
+</p>
+
+- **12 zero-dependency WebGL2 shaders (`kit/shader-bg.js`, ~13 KB, MIT):** `aurora`, `liquid-metal`, `fluted-glass`, `grain-mesh`, `halftone-wave`, `voronoi-caustics`, `dither-matrix`, `paper-canyon`, `nebula-smoke`, `iso-swell`, `silk-warp`, and `phosphor-grid`. Every preset caps DPR, pauses off-screen and in hidden tabs, ripples gently toward the cursor, holds one deterministic frame for reduced motion, and falls back cleanly to `[data-fallback]` when WebGL is disabled. See [`references/shaders.md`](skills/brief2motion/references/shaders.md) and [`examples/shader-atlas/`](examples/shader-atlas/).
+- **Automatic stack detection and Component Mode (`scripts/detect_stack.mjs`):** inspects any project folder for Next.js (App or Pages Router), React + Vite, Tailwind v4/v3, shadcn/ui, Base UI, Radix, Astro, Vue, Svelte, or standalone HTML. Drop one polished navbar, shader hero, pricing section, dashboard screen, or footer into an existing app without rewriting it. Includes ready-to-adapt TSX starters in [`templates/react-next/`](skills/brief2motion/templates/react-next/) and full guidance in [`references/stacks/react-next.md`](skills/brief2motion/references/stacks/react-next.md).
+- **Six clean-room Studio UI Block blueprints (`references/blocks/`):** [Navbars](skills/brief2motion/references/blocks/navbars.md) (floating glass pill scroll morph, native `popover="auto"` mobile menu, mega-menu, `Cmd+K` dialog), [CTAs & Pricing](skills/brief2motion/references/blocks/cta-pricing.md) (shimmer border-beam CTA, spring monthly/annual billing toggle), [Footers](skills/brief2motion/references/blocks/footers.md) (oversized display wordmark, sticky curtain reveal, bento close), [Dashboards & App UI](skills/brief2motion/references/blocks/dashboards.md) (interactive KPI sparklines and live filters), [60fps Micro-Interactions](skills/brief2motion/references/blocks/micro-interactions.md) (tuned spring and blur-fade physics), and [3D & Animated Icons](skills/brief2motion/references/blocks/icons-3d.md) (CC0 `3dicons`, MIT animated Lucide icons, and zero-asset procedural 3D badges).
+- **Self-hosted pro typography (`scripts/fetch_font.mjs`):** ten curated SIL OFL font pairings (`editorial-serif`, `neo-grotesk`, `swiss-grid`, `studio-display`, `warm-craft`, `kinetic-condensed`, `cyber-mono`, `humanist-saas`, `luxury-contrast`, `playful-round`) downloaded locally as `.woff2` files into `site/fonts/` with zero runtime third-party requests, plus Fontshare self-hosting guidance in [`references/typography.md`](skills/brief2motion/references/typography.md).
+- **Flexible real-Chrome verification:** `check_site.mjs` now checks live Vite/Next.js preview URLs with clean routes (`--pages /pricing,/dashboard`) and optional `--allow-hosts` when a project explicitly approves an external font or asset host.
 
 <p align="center">
   <img src="assets/faces-demo.webp" alt="A particle animation made with the brief2motion dust engine: dust drifting, then forming three halftone portraits one after another" width="100%">
@@ -109,9 +134,11 @@ Installing or updating [brief2mp4](https://github.com/qualixar/brief2mp4), the v
 
 | You use | Run |
 |---|---|
-| Claude Code (plugin) | the two lines above |
-| Codex (plugin) | `codex plugin marketplace add qualixar/brief2motion` then `codex plugin add brief2motion@brief2motion` (see the Codex question in the [FAQ](#faq)) |
-| Either app, by hand | `git clone https://github.com/qualixar/brief2motion.git`, then copy `brief2motion/skills/brief2motion` into `~/.claude/skills/` (Claude Code) or `~/.codex/skills/` (Codex) |
+| Claude Code (both skills: `brief2mp4` + `brief2motion`) | `/plugin marketplace add qualixar/brief2mp4` then `/plugin install brief2mp4@brief2mp4` |
+| Claude Code (`brief2motion` standalone) | `/plugin marketplace add qualixar/brief2motion` then `/plugin install brief2motion@brief2motion` |
+| Any Agent Skills harness (`npx` one-liner: Claude Code, Codex, Cursor, Windsurf, Antigravity, Hermes, Qoder) | `npx skills add qualixar/brief2motion` |
+| Codex (plugin) | `codex plugin marketplace add qualixar/brief2motion` then `codex plugin add brief2motion@brief2motion` |
+| Any harness, by hand (macOS / Windows / Linux) | `git clone https://github.com/qualixar/brief2motion.git`, then copy `brief2motion/skills/brief2motion` into `~/.claude/skills/`, `~/.codex/skills/`, `~/.hermes/skills/`, or `~/.qoder/skills/` |
 
 Start a new session after installing so the app loads the skill. Check the machine at any time with `bash skills/brief2motion/scripts/doctor.sh`. It prints `ok` or the exact install command for each tool.
 
@@ -377,7 +404,7 @@ skills/brief2motion/
                           build_styles, strip_tune, check_links, capture_frames, to_video.sh,
                           cutout.swift
   templates/              SPEC.md, site/ (the dust engine starter), site-mode/ (every stage file)
-examples/                 ten complete sites, each with its brief and its passing report
+examples/                 twelve complete sites, each with its brief and its passing report
 tests/                    unit tests, checker fixtures, browser smoke tests, repo checks
 docs/                     site mode, motion patterns, troubleshooting, the guide (PDF and source)
 CHANGELOG.md, NOTICE      what changed in each release; licences of what ships or loads

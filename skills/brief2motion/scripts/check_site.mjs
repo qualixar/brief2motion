@@ -29,9 +29,9 @@ const VIEWPORTS = { desktop: { width: 1440, height: 900 }, phone: { width: 390, 
 const argv = process.argv.slice(2);
 const flag = (n) => argv.includes(n);
 const opt = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : undefined; };
-const valueFlags = new Set(['--out', '--pages']);
+const valueFlags = new Set(['--out', '--pages', '--allow-hosts']);
 const site = argv.find((a, i) => !a.startsWith('--') && !valueFlags.has(argv[i - 1]));
-const USAGE = 'usage: node check_site.mjs <site-dir | http://localhost:PORT/> [--out <dir>] [--pages a.html,b.html] [--json] [--no-perf]';
+const USAGE = 'usage: node check_site.mjs <site-dir | http://localhost:PORT/> [--out <dir>] [--pages a.html,/pricing] [--allow-hosts h1,h2] [--json] [--no-perf]';
 if (flag('-h') || flag('--help')) { console.log(USAGE); process.exit(0); }
 if (!site) { console.error(USAGE); process.exit(2); }
 const isUrl = /^https?:\/\//i.test(site);
@@ -39,7 +39,9 @@ const siteDir = isUrl ? null : path.resolve(site);
 if (!isUrl && !fs.existsSync(path.join(siteDir, 'index.html'))) { console.error(`no index.html in ${siteDir}`); process.exit(2); }
 const outDir = path.resolve(opt('--out') || (isUrl ? 'check' : path.join(path.dirname(siteDir), 'check')));
 const JSON_ONLY = flag('--json'), PERF = !flag('--no-perf');
-const pages = ['index.html', ...(opt('--pages') || '').split(',').map((s) => s.trim()).filter(Boolean)];
+const ALLOWED_HOSTS = new Set(['cdn.jsdelivr.net', ...(opt('--allow-hosts') || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)]);
+const rootPage = isUrl ? '/' : 'index.html';
+const pages = [rootPage, ...(opt('--pages') || '').split(',').map((s) => s.trim()).filter(Boolean)];
 fs.mkdirSync(path.join(outDir, 'shots'), { recursive: true });
 const log = (...a) => { if (!JSON_ONLY) console.error(...a); };
 
@@ -47,7 +49,7 @@ const checks = [];
 const check = (name, pass, detail) => checks.push({ name, pass: !!pass, detail });
 const r1 = (n) => Math.round(n * 10) / 10;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const slug = (p) => p.replace(/\.html$/, '').replace(/[^a-z0-9]+/gi, '-');
+const slug = (p) => (p === '/' ? 'index' : p.replace(/^\/+/, '').replace(/\.html$/, '').replace(/[^a-z0-9]+/gi, '-') || 'index');
 
 const SAMPLER = `
   window.__raf = { times: [], on: false, last: 0 };
@@ -360,7 +362,8 @@ try {
   check('dev tuning panel is not in the shipped page', devFiles.length === 0 && devRequests.size === 0,
     devFiles.length || devRequests.size ? [...devFiles.map((f) => `${f} still in the folder (run strip_tune.mjs)`), ...[...devRequests].map((u) => `requested ${u}`)].join('; ') : 'no kit/tune.js, no tune block, no Tweakpane request');
   report.thirdPartyHosts = [...hosts];
-  check('third-party requests only to cdn.jsdelivr.net', [...hosts].every((h) => h === 'cdn.jsdelivr.net'), hosts.size ? [...hosts].join(', ') : 'none');
+  const hostLabel = ALLOWED_HOSTS.size === 1 ? 'cdn.jsdelivr.net' : [...ALLOWED_HOSTS].join(', ');
+  check(`third-party requests only to ${hostLabel}`, [...hosts].every((h) => ALLOWED_HOSTS.has(h.toLowerCase())), hosts.size ? [...hosts].join(', ') : 'none');
   report.consoleErrors = allErrors;
   const flat = Object.entries(allErrors).flatMap(([k, v]) => v.map((e) => `${k}: ${e}`));
   check('console errors = 0 (every run)', flat.length === 0, flat.length ? `${flat.length}: ${[...new Set(flat)].slice(0, 6).join(' || ')}` : `none in ${Object.keys(allErrors).length} runs`);

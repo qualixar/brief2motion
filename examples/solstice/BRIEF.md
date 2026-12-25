@@ -1,0 +1,7 @@
+What it is: a launch page for Solstice, a made-up browser verification and reliability console for front-end teams.
+What moves: a floating glass pill navbar that tightens as you scroll (with a mobile popover menu and a Cmd+K quick-jump dialog); a living WebGL2 shader hero background with a live shader switcher (Fluted Glass, Aurora, Liquid Metal, Silk Warp); an interactive telemetry console preview with 7d, 30d and 90d tabs that update tabular KPI numbers, inline SVG sparklines and filterable check rows; a bento feature grid with procedural 3D icon badges and fine-pointer spotlight glow; a pricing section with a monthly/annual billing toggle and a shimmer border-beam CTA; and an oversized display wordmark footer.
+Words on the page, exactly: headline "Ship interfaces you can prove." Primary button "Start free check". Secondary button "Explore shaders".
+Typography: self-hosted Bricolage Grotesque + Inter (zero third-party font requests).
+Look: dark obsidian studio ground, warm amber and indigo refractive lighting, crisp 1 px hairline borders, zero flat wireframes.
+Stack: plain HTML, CSS and JavaScript with kit/shader-bg.js, no build step.
+Done when: frame 0 shows the full hero and shader with zero blank screen, all 4 shader presets switch cleanly, the console tabs update KPIs and sparklines, the billing switch toggles prices cleanly, WebGL off shows a still poster, reduced motion holds still, and desktop p95 frame time is 20 ms or less.

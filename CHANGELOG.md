@@ -2,6 +2,27 @@
 
 All notable changes to brief2motion. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-25
+
+A major visual craft and framework parity release: zero-dependency WebGL2 shaders, first-class React / Next.js / Tailwind v4 / shadcn/ui support with Component Mode, studio UI block blueprints, self-hosted SIL OFL typography, and two new verified flagship examples (`solstice` and `shader-atlas`). Existing briefs and sites continue to work cleanly.
+
+### Added
+- **Zero-dependency WebGL2 Shader Engine (`kit/shader-bg.js`, ~13 KB, MIT).** Twelve clean-room procedural GPU presets (`aurora`, `liquid-metal`, `fluted-glass`, `grain-mesh`, `halftone-wave`, `voronoi-caustics`, `dither-matrix`, `paper-canyon`, `nebula-smoke`, `iso-swell`, `silk-warp`, `phosphor-grid`) with pointer ripple, DPR capping (1.5 desktop / 1 mobile), off-screen and hidden-tab pause, context-loss recovery, deterministic reduced-motion still frames, and automatic `[data-fallback]` support. Documented in `references/shaders.md`.
+- **Automatic Stack Detector (`scripts/detect_stack.mjs`) & React / Next.js Parity.** Inspects any project folder for Next.js (App or Pages Router), React + Vite, Tailwind CSS v4/v3, shadcn/ui, Base UI, Radix, Astro, Vue, Svelte, or standalone HTML, switching between **Component / Section Mode** (drop-in blocks for existing apps) and **Standalone / Site Mode**. Added `references/stacks/react-next.md` and starter TSX components in `templates/react-next/` (`MotionShell.tsx`, `ShaderBackdrop.tsx`, `FloatingNav.tsx`, `PricingSection.tsx`).
+- **Studio UI Block & Micro-Interaction Blueprints (`references/blocks/`).** Six clean-room dual-stack (Vanilla HTML + React/Tailwind) guides: `navbars.md` (floating glass pill scroll-morph, semantic `<nav>` + native `popover="auto"` mobile menu, mega-menu, `Cmd+K` dialog), `cta-pricing.md` (shimmer border-beam CTA, spring billing toggle, spotlight pricing cards), `footers.md` (oversized display wordmark, sticky curtain reveal, bento footer), `dashboards.md` (interactive KPI sparkline screens with real states), `micro-interactions.md` (60fps tactile physics catalog), and `icons-3d.md` (CC0 `3dicons`, MIT animated SVG icons, procedural 3D glass/clay badges).
+- **Self-Hosted Pro Typography System (`scripts/fetch_font.mjs` + `references/typography.md`).** Ten curated studio font pairings (`editorial-serif`, `neo-grotesk`, `swiss-grid`, `studio-display`, `warm-craft`, `kinetic-condensed`, `cyber-mono`, `humanist-saas`, `luxury-contrast`, `playful-round`) downloaded locally as SIL OFL `.woff2` subsets from Fontsource via `cdn.jsdelivr.net` with zero runtime third-party requests, plus Fontshare self-hosting guidance and anti-generic visual craft rules.
+- **Two new verified flagship examples (12 total):**
+  - `examples/solstice/`: modern dark-studio SaaS launch page combining self-hosted Bricolage Grotesque + Inter, floating glass pill navbar, `Cmd+K` native dialog, live 4-shader WebGL2 hero switcher, interactive `7d/30d/90d` telemetry console with sparklines, 3D-badge spotlight bento grid, monthly/annual billing toggle with shimmer CTA, and oversized wordmark footer (28/28 checks, 0.23 MiB local, 0 third-party requests).
+  - `examples/shader-atlas/`: interactive live showcase of all 12 built-in WebGL2 shaders with real-time uniform sliders, rendered WebP fallback stills, and dual Vanilla / React snippets.
+- **New test suite (`tests/v2.test.mjs`)** covering all 12 shader presets, stack detection fixtures, font CSS generation, studio UI block routing, and React/Next.js templates.
+
+### Changed
+- `scripts/check_site.mjs` now supports `--allow-hosts h1,h2` for explicitly approved external asset/font hosts (default remains strict `cdn.jsdelivr.net` only) and handles clean SPA/Next.js routes (`--pages /pricing,/dashboard`) cleanly when checking a running preview URL.
+- `scripts/route.mjs` and `references/routing.json` now match studio UI blocks (`blocks/`), shader briefs (`shaders.md`), `typography.md`, and Tailwind/shadcn/Next.js (`stacks/react-next.md`) automatically.
+- `references/patterns/shader-background.md` upgraded to use the zero-dependency `kit/shader-bg.js` engine.
+- `references/web-references.md` and `references/licences.md` updated with freshly verified December 2026 galleries and MIT/Apache-2.0/CC0 open-source repositories (Paper Shaders, Anime.js v4, COBE, NumberFlow, Fontsource, Fontshare, 3dicons, Lucide Animated, Base UI, Origin UI, Kibo UI, Tailark, Sonner, Vaul, cmdk).
+- `README.md` upgraded with v2.0 visual showcases (`solstice.webp`, `shader-atlas.webp`, `v2-shader-grid.webp`) and universal installation paths (`npx skills add qualixar/brief2motion`, Claude Code, Codex, Antigravity, Hermes, Qoder).
+
 ## [1.1.0] - 2026-11-22
 
 This release adds site mode, for building a whole site or a page that has to convert, and a larger set of motion references. Existing briefs and sites work as before.

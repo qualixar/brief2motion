@@ -1,6 +1,6 @@
 # Licences: what brief2motion bundles, loads and offers
 
-Checked on 16 Nov 2026; the GSAP terms were read again on 17 Nov 2026, and the table of loaded libraries was brought up to version 1.0.0 the same day. Tweakpane and the credits table (section 4) were added on 22 Nov 2026, with the link check of `web-references.md`; axe-core was added the same day with site mode. This is a plain guide, not legal advice.
+Checked on 16 Nov 2026; updated for version 2.0.0 on 25 Dec 2026 (verified GitHub licenses for Paper Shaders, Anime.js, COBE, NumberFlow, Fontsource, 3dicons, Lucide Animated, Base UI, Origin UI, Kibo UI, and Tailark). This is a plain guide, not legal advice.
 
 brief2motion has three kinds of code. Keep them apart.
 
@@ -32,12 +32,16 @@ jsDelivr's `+esm` addresses are bundles it generates on request. They cannot car
 
 Code from other projects: none is copied into this repository. `NOTICE` at the repo root lists the software a built site or a checker loads, and the fonts the guide embeds, with their licences.
 
-**Fonts.** The page uses system font stacks (Georgia for headings, the operating system's UI font for text), so no font file is downloaded and no request goes to a font service. If you add a web font, host the file yourself, keep its licence notice (Fraunces and Inter, for example, are under the SIL Open Font Licence 1.1), and add it to the notice below. Loading fonts from a third-party font service sends every visitor's IP address to that service, which in some regions needs consent.
+**Fonts.** Self-hosted SIL OFL `.woff2` font files downloaded via `scripts/fetch_font.mjs` (from Fontsource on `cdn.jsdelivr.net`, MIT packaging) live inside your `site/fonts/` folder with their `OFL-NOTICE.txt`, so the shipped site makes zero third-party font requests and protects visitor privacy. System font stacks remain a zero-weight fallback. Fontshare (`fontshare.com`) fonts are free for commercial use under the ITF Free Font License (closed-source faces, self-hosting allowed) or SIL OFL (open-source faces); if you explicitly choose to load a third-party font host at runtime, pass `--allow-hosts` to `check_site.mjs` and note it in your privacy policy.
 
 ## 3. Optional add-ons (only if you choose them)
 
 | Add-on | Licence | Rule |
 |---|---|---|
+| `kit/shader-bg.js` | Built-in (MIT) | Clean-room WebGL2 engine with 12 procedural GLSL presets; zero dependencies, bundled in this repo. |
+| `@paper-design/shaders` / `-react` | Apache-2.0 | Optional npm WebGL2 shader package for React or vanilla apps; pin exact version. |
+| `shuding/cobe`, `barvian/number-flow`, `juliangarnier/anime`, `pqoqubbw/icons`, `fontsource` | MIT | Optional npm packages for React/Next.js or vanilla projects; never bundled in this repo. |
+| `realvjy/3dicons` | CC0-1.0 | Open-source 3D icons free for commercial use with no attribution required (Pro tier is separate). |
 | LYGIA (shader library) | Prosperity Public License 3.0 (non-commercial, plus a 30-day commercial trial) or the Patron License for GitHub sponsors and contributors | Never bundled. The skill fetches it into your project only if you ask, and says so in your report. Free for non-commercial use. For commercial use, sponsor or contribute to the project, or buy a commercial licence from the author. |
 | Depth Anything V2 Small, via `onnx-community/depth-anything-v2-small` | Apache-2.0 (checked on Hugging Face, 16 Nov 2026) | Fine for paid work. Used to turn a photo into a depth map in the browser. |
 | Depth Anything V2 Base and Large | CC-BY-NC-4.0 | Non-commercial. The skill never uses them. Do not swap them in for paid work. |
